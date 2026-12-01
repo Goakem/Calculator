@@ -58,9 +58,9 @@ function operate(numOne, numTwo, operator) {
     operatorBtn.forEach( (btn) => {
         btn.addEventListener('click', function (e) {
             // let clickCount = performance.eventCounts.get('click');
-            // if ((operatorClickCount > 1) && !(numOne = '') && !(numTwo = '')) {
-            //     console.log("This is the new", numOne = operate(Number(numOne), Number(numTwo), operator));
-            // }
+            if ((operatorClickCount >= 1) && !(numOne = '') && !(numTwo = '')) {
+                console.log("This is the new numOne", numOne = operate(Number(numOne), Number(numTwo), operator));
+            }
             operator = e.target.textContent;
             console.log(operator);
             operatorClickCount++;
@@ -71,11 +71,11 @@ function operate(numOne, numTwo, operator) {
 
     equalSign.addEventListener('click', function () {
         let result = operate(Number(numOne), Number(numTwo), operator);
-        if ((operatorClickCount > 1) && !(numOne = '') && !(numTwo = '')) {
-            numOne = result;
-            screenContent.textContent = numOne;
-            return numOne;
-        }
+        // if ((operatorClickCount >= 1) && !(numOne = '') && !(numTwo = '')) {
+        //     numOne = result;
+        //     screenContent.textContent = numOne;
+        //     return numOne;
+        // }
         screenContent.textContent = result;
         return result;
     });
