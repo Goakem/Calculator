@@ -57,8 +57,10 @@ function operate(numOne, numTwo, operator) {
     });
     operatorBtn.forEach( (btn) => {
         btn.addEventListener('click', function (e) {
-            if ((operatorClickCount >= 1) && !(numOne = '') && !(numTwo = '')) {
-                return numOne = operate(Number(numOne), Number(numTwo), operator);
+            if ((operatorClickCount >= 1) && !(numOne === '') && !(numTwo === '')) {
+                numOne = operate(Number(numOne), Number(numTwo), operator);
+                screenContent.textContent = numOne;
+                numTwo = '';
             }
             operator = e.target.textContent;
             console.log(operator);
