@@ -48,6 +48,7 @@ function operate(numOne, numTwo, operator) {
     const screen = document.querySelector('.display');
     const operatorBtn = document.querySelectorAll('.operator');
     const equalSign = document.querySelector('.equator');
+    const clearBtn = document.querySelector('.clear');
     const screenContent = document.createElement('div');
     screenContent.classList.add('.content');
     screen.appendChild(screenContent);
@@ -72,17 +73,19 @@ function operate(numOne, numTwo, operator) {
 
     equalSign.addEventListener('click', function () {
         let result = operate(Number(numOne), Number(numTwo), operator);
-        // if ((operatorClickCount >= 1) && !(numOne = '') && !(numTwo = '')) {
-        //     numOne = result;
-        //     screenContent.textContent = numOne;
-        //     return numOne;
-        // }
         screenContent.textContent = result;
         return result;
     });
 
-    /*If an operator button is clicked the second time and the two operands
-    numOne and numTwo are not an empty string '' run the operation and 
-    assign the result to  numOne awaiting the new userInput as numTwo to perform the operation again
-    
-    Note that the newly clicked operator should be updated and as the operator clicked*/
+   /**
+    When the clear button is clicked the whole operation of the calculator should reset
+        What I have thought of so far is that the whole operators and clickCount should be 
+        reset to default and the whole operation starts again
+    */
+   clearBtn.addEventListener('click', () => {
+        numOne = '';
+        numTwo = '';
+        operator = '';
+        operatorClickCount = 0;
+        screenContent.textContent = '';
+   });
