@@ -17,6 +17,7 @@ function divide(a, b) {
 let numOne = '';
 let numTwo = '';
 let operator = '';
+let operatorClickCount = 0;
 
 function operate(numOne, numTwo, operator) {
     if (operator === '+') {
@@ -56,8 +57,31 @@ function operate(numOne, numTwo, operator) {
     });
     operatorBtn.forEach( (btn) => {
         btn.addEventListener('click', function (e) {
+            // let clickCount = performance.eventCounts.get('click');
+            // if ((operatorClickCount > 1) && !(numOne = '') && !(numTwo = '')) {
+            //     console.log("This is the new", numOne = operate(Number(numOne), Number(numTwo), operator));
+            // }
             operator = e.target.textContent;
             console.log(operator);
+            operatorClickCount++;
+            console.log("The operator is clicked",operatorClickCount, " times");
             return operator;
         });
     })
+
+    equalSign.addEventListener('click', function () {
+        let result = operate(Number(numOne), Number(numTwo), operator);
+        if ((operatorClickCount > 1) && !(numOne = '') && !(numTwo = '')) {
+            numOne = result;
+            screenContent.textContent = numOne;
+            return numOne;
+        }
+        screenContent.textContent = result;
+        return result;
+    });
+
+    /*If an operator button is clicked the second time and the two operands
+    numOne and numTwo are not an empty string '' run the operation and 
+    assign the result to  numOne awaiting the new userInput as numTwo to perform the operation again
+    
+    Note that the newly clicked operator should be updated and as the operator clicked*/
