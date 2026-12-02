@@ -77,11 +77,6 @@ function operate(numOne, numTwo, operator) {
         return result;
     });
 
-   /**
-    When the clear button is clicked the whole operation of the calculator should reset
-        What I have thought of so far is that the whole operators and clickCount should be 
-        reset to default and the whole operation starts again
-    */
    clearBtn.addEventListener('click', () => {
         numOne = '';
         numTwo = '';
