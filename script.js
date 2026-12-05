@@ -87,7 +87,3 @@ function operate(numOne, numTwo, operator) {
         operatorClickCount = 0;
         screenContent.textContent = '';
    });
-
-   /*If numTwo is equal to 0 and the
-    operator is division return and error msg "Error" 
-   */
