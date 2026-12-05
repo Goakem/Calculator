@@ -35,12 +35,10 @@ function operate(numOne, numTwo, operator) {
         if (operator === '' ) {
             numOne += e.target.textContent;
             screenContent.textContent = numOne;
-            console.log("This is numOne", numOne);
             return numOne;
         } else {
             numTwo += e.target.textContent;
             screenContent.textContent = numTwo;
-            console.log("This is numTwo", numTwo);
             return numTwo;
         }
     }
@@ -64,18 +62,16 @@ function operate(numOne, numTwo, operator) {
                 numTwo = '';
             }
             operator = e.target.textContent;
-            console.log(operator);
             operatorClickCount++;
-            console.log("The operator is clicked",operatorClickCount, " times");
             return operator;
         });
     })
 
     equalSign.addEventListener('click', function () {
-        let result = operate(Number(numOne), Number(numTwo), operator);
         if ((operator === '/') && (numTwo === '0')) {
             return screenContent.textContent = "Don't divide by '0'";
         }
+        let result = operate(Number(numOne), Number(numTwo), operator);
         screenContent.textContent = result;
         return result;
     });
