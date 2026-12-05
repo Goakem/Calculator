@@ -58,7 +58,7 @@ function operate(numOne, numTwo, operator) {
     });
     operatorBtn.forEach( (btn) => {
         btn.addEventListener('click', function (e) {
-            if ((operatorClickCount >= 1) && !(numOne === '') && !(numTwo === '')) {
+            if ((operatorClickCount >= 1) && !(numOne === '') && !(numTwo === '') && !(numTwo === '0')) {
                 numOne = operate(Number(numOne), Number(numTwo), operator);
                 screenContent.textContent = numOne;
                 numTwo = '';
@@ -72,10 +72,10 @@ function operate(numOne, numTwo, operator) {
     })
 
     equalSign.addEventListener('click', function () {
-        if ((operator === '/') && (numTwo === 0)) {
-            throw new Error('Error!');
-        }
         let result = operate(Number(numOne), Number(numTwo), operator);
+        if ((operator === '/') && (numTwo === '0')) {
+            return screenContent.textContent = "Don't divide by '0'";
+        }
         screenContent.textContent = result;
         return result;
     });
