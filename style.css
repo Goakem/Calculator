@@ -42,8 +42,7 @@ button{
     gap: 4px;
     padding: 2px;
 }
-.content{
-    /* padding: 3px; */
+div.content{
     padding-top: 6px;
     padding-left: 6px;
 }
