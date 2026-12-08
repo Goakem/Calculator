@@ -42,7 +42,8 @@ button{
     gap: 4px;
     padding: 2px;
 }
-div.content{
+.content{
     padding-top: 6px;
     padding-left: 6px;
+    overflow: clip;
 }

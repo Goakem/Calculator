@@ -47,8 +47,7 @@ function operate(numOne, numTwo, operator) {
     const operatorBtn = document.querySelectorAll('.operator');
     const equalSign = document.querySelector('.equator');
     const clearBtn = document.querySelector('.clear');
-    const screenContent = document.createElement('div');
-    screenContent.classList.add('.content');
+    const screenContent = document.querySelector('.content');
     screen.appendChild(screenContent);
 
     numberBtn.forEach( (btn) => {
