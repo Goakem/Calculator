@@ -31,17 +31,17 @@ function operate(numOne, numTwo, operator) {
     }
 }
 
-    function updateVariable(e) {
-        if (operator === '' ) {
-            numOne += e.target.textContent;
-            screenContent.textContent = numOne;
-            return numOne;
-        } else {
-            numTwo += e.target.textContent;
-            screenContent.textContent = numTwo;
-            return numTwo;
-        }
+function updateVariable(e) {
+    if (operator === '' ) {
+        numOne += e.target.textContent;
+        screenContent.textContent = numOne;
+        return numOne;
+    } else {
+        numTwo += e.target.textContent;
+        screenContent.textContent = numTwo;
+        return numTwo;
     }
+}
     const numberBtn = document.querySelectorAll('.number');
     const screen = document.querySelector('.display');
     const operatorBtn = document.querySelectorAll('.operator');
@@ -72,6 +72,10 @@ function operate(numOne, numTwo, operator) {
         }
         let result = operate(Number(numOne), Number(numTwo), operator);
         screenContent.textContent = result;
+        numOne = '';
+        numTwo = '';
+        operator='';
+        operatorClickCount = 0;
         return result;
     });
 
